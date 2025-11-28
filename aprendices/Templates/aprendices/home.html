@@ -1,0 +1,242 @@
+{% extends 'aprendices/base.html' %}
+{% load static %}
+
+{% block title %}Inicio - SENA APP{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <h1 class="display-3 fw-bold text-white mb-4 animate__animated animate__fadeInLeft">
+                    Bienvenido a SENA APP
+                </h1>
+                <p class="lead text-white mb-4 animate__animated animate__fadeInLeft animate__delay-1s">
+                    Sistema de Gestión de Aprendices - Administra la información de forma profesional y eficiente
+                </p>
+                <div class="d-flex flex-wrap gap-3 animate__animated animate__fadeInUp animate__delay-2s">
+                    <a href="{% url 'aprendices:lista_aprendices' %}" class="btn btn-success btn-lg shadow">
+                        <i class="bi bi-list-ul"></i> Ver Lista de Aprendices
+                    </a>
+                    <a href="/admin/" class="btn btn-outline-light btn-lg shadow">
+                        <i class="bi bi-gear-fill"></i> Panel Administrativo
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <div class="hero-image-container animate__animated animate__fadeInRight">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" class="hero-svg">
+                        <!-- Fondo circular -->
+                        <circle cx="250" cy="250" r="200" fill="#39B54A" opacity="0.1"/>
+                        <circle cx="250" cy="250" r="150" fill="#39B54A" opacity="0.2"/>
+                        
+                        <!-- Libro abierto -->
+                        <rect x="150" y="200" width="200" height="150" rx="10" fill="#fff"/>
+                        <line x1="250" y1="200" x2="250" y2="350" stroke="#39B54A" stroke-width="3"/>
+                        <line x1="170" y1="230" x2="230" y2="230" stroke="#ddd" stroke-width="2"/>
+                        <line x1="170" y1="250" x2="230" y2="250" stroke="#ddd" stroke-width="2"/>
+                        <line x1="170" y1="270" x2="230" y2="270" stroke="#ddd" stroke-width="2"/>
+                        <line x1="270" y1="230" x2="330" y2="230" stroke="#ddd" stroke-width="2"/>
+                        <line x1="270" y1="250" x2="330" y2="250" stroke="#ddd" stroke-width="2"/>
+                        <line x1="270" y1="270" x2="330" y2="270" stroke="#ddd" stroke-width="2"/>
+                        
+                        <!-- Birrete académico -->
+                        <polygon points="250,120 200,150 300,150" fill="#39B54A"/>
+                        <rect x="220" y="150" width="60" height="40" fill="#39B54A"/>
+                        <rect x="245" y="120" width="10" height="30" fill="#FF6B00"/>
+                        <circle cx="250" cy="120" r="8" fill="#FF6B00"/>
+                        
+                        <!-- Personas estudiando -->
+                        <circle cx="180" cy="380" r="20" fill="#667eea"/>
+                        <rect x="170" y="400" width="20" height="40" rx="5" fill="#667eea"/>
+                        
+                        <circle cx="250" cy="380" r="20" fill="#764ba2"/>
+                        <rect x="240" y="400" width="20" height="40" rx="5" fill="#764ba2"/>
+                        
+                        <circle cx="320" cy="380" r="20" fill="#39B54A"/>
+                        <rect x="310" y="400" width="20" height="40" rx="5" fill="#39B54A"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-6 col-md-3">
+                <div class="stat-card text-center">
+                    <div class="stat-icon bg-primary">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                    <h3 class="stat-number">{{ total }}</h3>
+                    <p class="stat-label">Aprendices</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card text-center">
+                    <div class="stat-icon bg-success">
+                        <i class="bi bi-book-fill"></i>
+                    </div>
+                    <h3 class="stat-number">15+</h3>
+                    <p class="stat-label">Programas</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card text-center">
+                    <div class="stat-icon bg-warning">
+                        <i class="bi bi-geo-alt-fill"></i>
+                    </div>
+                    <h3 class="stat-number">32</h3>
+                    <p class="stat-label">Departamentos</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card text-center">
+                    <div class="stat-icon bg-danger">
+                        <i class="bi bi-award-fill"></i>
+                    </div>
+                    <h3 class="stat-number">100%</h3>
+                    <p class="stat-label">Calidad</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold">
+                <i class="bi bi-stars text-warning"></i>
+                Características del Sistema
+            </h2>
+            <p class="text-muted">Gestión completa de información de aprendices</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <div class="feature-icon bg-primary">
+                        <i class="bi bi-person-plus-fill"></i>
+                    </div>
+                    <h4>Registro de Aprendices</h4>
+                    <p class="text-muted">Registra y administra la información completa de cada aprendiz del SENA</p>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <div class="feature-icon bg-success">
+                        <i class="bi bi-search"></i>
+                    </div>
+                    <h4>Búsqueda Avanzada</h4>
+                    <p class="text-muted">Encuentra aprendices rápidamente por documento, nombre o programa</p>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <div class="feature-icon bg-info">
+                        <i class="bi bi-file-earmark-text"></i>
+                    </div>
+                    <h4>Reportes Detallados</h4>
+                    <p class="text-muted">Consulta información detallada de cada aprendiz registrado</p>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <div class="feature-icon bg-warning">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+                    <h4>Panel Seguro</h4>
+                    <p class="text-muted">Acceso administrativo protegido para gestionar la información</p>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <div class="feature-icon bg-danger">
+                        <i class="bi bi-phone"></i>
+                    </div>
+                    <h4>Diseño Responsive</h4>
+                    <p class="text-muted">Accede desde cualquier dispositivo: PC, tablet o móvil</p>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card">
+                    <div class="feature-icon bg-secondary">
+                        <i class="bi bi-graph-up"></i>
+                    </div>
+                    <h4>Estadísticas en Vivo</h4>
+                    <p class="text-muted">Visualiza estadísticas actualizadas de aprendices registrados</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="cta-section py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8 text-center text-lg-start mb-3 mb-lg-0">
+                <h3 class="text-white mb-2 fw-bold">¿Listo para comenzar?</h3>
+                <p class="text-white-50 mb-0">Consulta la lista completa de aprendices o administra el sistema</p>
+            </div>
+            <div class="col-lg-4 text-center text-lg-end">
+                <a href="{% url 'aprendices:lista_aprendices' %}" class="btn btn-light btn-lg shadow">
+                    <i class="bi bi-arrow-right-circle"></i> Ver Aprendices
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About SENA -->
+<section class="about-section py-5 bg-light">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <h2 class="fw-bold mb-4">Sobre el SENA</h2>
+                <p class="text-muted mb-3">
+                    El Servicio Nacional de Aprendizaje (SENA) es una institución pública colombiana encargada de la formación profesional integral gratuita.
+                </p>
+                <p class="text-muted mb-4">
+                    Ofrece programas técnicos, tecnológicos y complementarios en diversas áreas del conocimiento, contribuyendo al desarrollo social, económico y tecnológico del país.
+                </p>
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <i class="bi bi-check-circle-fill text-success"></i>
+                        <strong>Formación gratuita</strong> de alta calidad
+                    </li>
+                    <li class="mb-2">
+                        <i class="bi bi-check-circle-fill text-success"></i>
+                        <strong>Presencia y virtual nacional</strong> en todo el país
+                    </li>
+                    <li class="mb-2">
+                        <i class="bi bi-check-circle-fill text-success"></i>
+                        <strong>Certificación oficial</strong> reconocida
+                    </li>
+                </ul>
+            </div>
+            <div class="col-lg-6 text-center">
+                <div class="about-image">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" class="img-fluid">
+                        <circle cx="200" cy="200" r="150" fill="#39B54A" opacity="0.1"/>
+                        <circle cx="200" cy="200" r="120" fill="#39B54A" opacity="0.2"/>
+                        <circle cx="200" cy="200" r="90" fill="#39B54A" opacity="0.3"/>
+                        <text x="200" y="220" text-anchor="middle" font-size="120" fill="#39B54A" font-weight="bold">SENA</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

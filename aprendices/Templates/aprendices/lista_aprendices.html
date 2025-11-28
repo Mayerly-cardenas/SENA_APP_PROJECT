@@ -1,0 +1,250 @@
+{% extends 'aprendices/base.html' %}
+
+{% block title %}Lista de Aprendices - SENA APP{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'aprendices:home' %}">Inicio</a></li>
+                        <li class="breadcrumb-item active">Lista de Aprendices</li>
+                    </ol>
+                </nav>
+                <h1 class="display-4 fw-bold mb-3">
+                    <i class="bi bi-people-fill text-success"></i>
+                    Lista de Aprendices
+                </h1>
+                <p class="lead text-muted mb-0">
+                    Total de aprendices registrados: <strong class="text-success">{{ total }}</strong>
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                <a href="/admin/aprendices/aprendiz/add/" class="btn btn-success btn-lg shadow">
+                    <i class="bi bi-plus-circle"></i> Nuevo Aprendiz
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Search and Filter -->
+<section class="py-4 bg-light">
+    <div class="container">
+        <div class="row g-3">
+            <div class="col-md-8">
+                <div class="input-group input-group-lg">
+                    <span class="input-group-text bg-white">
+                        <i class="bi bi-search"></i>
+                    </span>
+                    <input type="text" id="searchInput" class="form-control" 
+                           placeholder="Buscar por nombre, documento, correo o programa...">
+                </div>
+            </div>
+            <div class="col-md-4">
+                <select class="form-select form-select-lg" id="filterPrograma">
+                    <option value="">Todos los programas</option>
+                    {% for aprendiz in aprendices %}
+                        <option value="{{ aprendiz.programa }}">{{ aprendiz.programa }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Aprendices List -->
+<section class="py-5">
+    <div class="container">
+        {% if aprendices %}
+        <div class="row g-4" id="aprendicesList">
+            {% for aprendiz in aprendices %}
+            <div class="col-12 col-md-6 col-lg-4 aprendiz-item" data-programa="{{ aprendiz.programa }}">
+                <div class="card aprendiz-card h-100 shadow-sm border-0">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="avatar-large me-3">
+                                {{ aprendiz.nombre|first }}{{ aprendiz.apellido|first }}
+                            </div>
+                            <div class="flex-grow-1">
+                                <h5 class="card-title mb-1">{{ aprendiz.nombre }} {{ aprendiz.apellido }}</h5>
+                                <p class="text-muted small mb-0">
+                                    <i class="bi bi-hash"></i> {{ aprendiz.documento_identidad }}
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="aprendiz-info">
+                            <div class="info-item">
+                                <i class="bi bi-envelope-fill text-primary"></i>
+                                <small class="text-truncate">{{ aprendiz.correo_electronico }}</small>
+                            </div>
+                            <div class="info-item">
+                                <i class="bi bi-telephone-fill text-success"></i>
+                                <small>{{ aprendiz.telefono }}</small>
+                            </div>
+                            <div class="info-item">
+                                <i class="bi bi-calendar-fill text-warning"></i>
+                                <small>{{ aprendiz.fecha_nacimiento|date:"d/m/Y" }}</small>
+                            </div>
+                            <div class="info-item">
+                                <i class="bi bi-geo-alt-fill text-danger"></i>
+                                <small>{{ aprendiz.ciudad }}</small>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <span class="badge bg-success w-100 py-2">
+                                <i class="bi bi-mortarboard"></i> {{ aprendiz.programa }}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent border-top">
+                        <a href="{% url 'aprendices:detalle_aprendiz' aprendiz.id %}" 
+                           class="btn btn-outline-success w-100">
+                            <i class="bi bi-eye"></i> Ver Detalles
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- No results message -->
+        <div id="noResults" class="text-center py-5" style="display: none;">
+            <i class="bi bi-search text-muted" style="font-size: 4rem;"></i>
+            <h4 class="text-muted mt-3">No se encontraron resultados</h4>
+            <p class="text-muted">Intenta con otros términos de búsqueda</p>
+        </div>
+        
+        {% else %}
+        <!-- Empty State -->
+        <div class="text-center py-5">
+            <i class="bi bi-inbox text-muted" style="font-size: 5rem;"></i>
+            <h3 class="text-muted mb-3 mt-4">No hay aprendices registrados</h3>
+            <p class="text-muted mb-4">Comienza agregando tu primer aprendiz al sistema</p>
+            <a href="/admin/aprendices/aprendiz/add/" class="btn btn-success btn-lg">
+                <i class="bi bi-plus-circle"></i> Agregar Primer Aprendiz
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Table View (Alternative) -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3><i class="bi bi-table"></i> Vista de Tabla</h3>
+            <div class="btn-group" role="group">
+                <button type="button" class="btn btn-outline-success" onclick="showCardView()">
+                    <i class="bi bi-grid-3x3"></i> Tarjetas
+                </button>
+                <button type="button" class="btn btn-success" onclick="showTableView()">
+                    <i class="bi bi-table"></i> Tabla
+                </button>
+            </div>
+        </div>
+        
+        {% if aprendices %}
+        <div class="card shadow-sm border-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0" id="aprendicesTable">
+                    <thead class="table-success">
+                        <tr>
+                            <th>Documento</th>
+                            <th>Nombre</th>
+                            <th class="d-none d-md-table-cell">Correo</th>
+                            <th class="d-none d-lg-table-cell">Teléfono</th>
+                            <th class="d-none d-lg-table-cell">Ciudad</th>
+                            <th>Programa</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for aprendiz in aprendices %}
+                        <tr>
+                            <td class="fw-bold">{{ aprendiz.documento_identidad }}</td>
+                            <td>{{ aprendiz.nombre }} {{ aprendiz.apellido }}</td>
+                            <td class="d-none d-md-table-cell">{{ aprendiz.correo_electronico }}</td>
+                            <td class="d-none d-lg-table-cell">{{ aprendiz.telefono }}</td>
+                            <td class="d-none d-lg-table-cell">
+                                <span class="badge bg-info">{{ aprendiz.ciudad }}</span>
+                            </td>
+                            <td><span class="badge bg-success">{{ aprendiz.programa|truncatewords:3 }}</span></td>
+                            <td>
+                                <a href="{% url 'aprendices:detalle_aprendiz' aprendiz.id %}" 
+                                   class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Búsqueda en tiempo real
+document.getElementById('searchInput').addEventListener('keyup', function() {
+    const searchValue = this.value.toLowerCase();
+    const items = document.querySelectorAll('.aprendiz-item');
+    const tableRows = document.querySelectorAll('#aprendicesTable tbody tr');
+    let visibleCount = 0;
+    
+    // Buscar en tarjetas
+    items.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        if (text.includes(searchValue)) {
+            item.style.display = '';
+            visibleCount++;
+        } else {
+            item.style.display = 'none';
+        }
+    });
+    
+    // Buscar en tabla
+    tableRows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(searchValue) ? '' : 'none';
+    });
+    
+    // Mostrar mensaje si no hay resultados
+    document.getElementById('noResults').style.display = visibleCount === 0 ? 'block' : 'none';
+});
+
+// Filtro por programa
+document.getElementById('filterPrograma').addEventListener('change', function() {
+    const programa = this.value.toLowerCase();
+    const items = document.querySelectorAll('.aprendiz-item');
+    
+    items.forEach(item => {
+        if (programa === '' || item.dataset.programa.toLowerCase().includes(programa)) {
+            item.style.display = '';
+        } else {
+            item.style.display = 'none';
+        }
+    });
+});
+
+// Cambiar entre vistas
+function showCardView() {
+    document.getElementById('aprendicesList').parentElement.style.display = 'block';
+    document.querySelector('.table-responsive').parentElement.style.display = 'none';
+}
+
+function showTableView() {
+    document.getElementById('aprendicesList').parentElement.style.display = 'none';
+    document.querySelector('.table-responsive').parentElement.style.display = 'block';
+}
+</script>
+{% endblock %}

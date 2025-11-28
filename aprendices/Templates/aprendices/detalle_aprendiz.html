@@ -1,0 +1,254 @@
+{% extends 'aprendices/base.html' %}
+
+{% block title %}{{ aprendiz.nombre }} {{ aprendiz.apellido }} - SENA APP{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header py-4 bg-light">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'aprendices:home' %}">Inicio</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'aprendices:lista_aprendices' %}">Aprendices</a></li>
+                <li class="breadcrumb-item active">{{ aprendiz.nombre }} {{ aprendiz.apellido }}</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+
+<!-- Aprendiz Detail -->
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            <!-- Profile Card -->
+            <div class="col-lg-4">
+                <div class="card shadow border-0 sticky-top" style="top: 100px;">
+                    <div class="card-body text-center">
+                        <div class="avatar-xl mx-auto mb-4">
+                            {{ aprendiz.nombre|first }}{{ aprendiz.apellido|first }}
+                        </div>
+                        <h3 class="mb-1">{{ aprendiz.nombre }} {{ aprendiz.apellido }}</h3>
+                        <p class="text-muted mb-3">
+                            <i class="bi bi-hash"></i> {{ aprendiz.documento_identidad }}
+                        </p>
+                        <span class="badge bg-success px-4 py-2 mb-4">
+                            <i class="bi bi-mortarboard"></i> Aprendiz SENA
+                        </span>
+                        
+                        <div class="d-grid gap-2 mt-4">
+                            <a href="mailto:{{ aprendiz.correo_electronico }}" class="btn btn-primary">
+                                <i class="bi bi-envelope-fill"></i> Enviar Correo
+                            </a>
+                            <a href="tel:{{ aprendiz.telefono }}" class="btn btn-success">
+                                <i class="bi bi-telephone-fill"></i> Llamar
+                            </a>
+                            <a href="/admin/aprendices/aprendiz/{{ aprendiz.id }}/change/" class="btn btn-warning">
+                                <i class="bi bi-pencil-square"></i> Editar
+                            </a>
+                            <a href="{% url 'aprendices:lista_aprendices' %}" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left"></i> Volver a la Lista
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Information Tabs -->
+            <div class="col-lg-8">
+                <div class="card shadow border-0">
+                    <div class="card-header bg-success text-white">
+                        <h4 class="mb-0">
+                            <i class="bi bi-info-circle"></i> Información del Aprendiz
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <!-- Tabs Navigation -->
+                        <ul class="nav nav-tabs nav-fill mb-4" role="tablist">
+                            <li class="nav-item">
+                                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#personal">
+                                    <i class="bi bi-person"></i> Personal
+                                </button>
+                            </li>
+                            <li class="nav-item">
+                                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#contacto">
+                                    <i class="bi bi-telephone"></i> Contacto
+                                </button>
+                            </li>
+                            <li class="nav-item">
+                                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#academico">
+                                    <i class="bi bi-book"></i> Académico
+                                </button>
+                            </li>
+                        </ul>
+                        
+                        <!-- Tabs Content -->
+                        <div class="tab-content">
+                            <!-- Personal Tab -->
+                            <div class="tab-pane fade show active" id="personal">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <div class="info-box">
+                                            <label class="text-muted small mb-1">
+                                                <i class="bi bi-hash text-primary"></i> Documento de Identidad
+                                            </label>
+                                            <h5 class="mb-0">{{ aprendiz.documento_identidad }}</h5>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="info-box">
+                                            <label class="text-muted small mb-1">
+                                                <i class="bi bi-calendar text-warning"></i> Fecha de Nacimiento
+                                            </label>
+                                            <h5 class="mb-0">{{ aprendiz.fecha_nacimiento|date:"d de F de Y" }}</h5>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="info-box">
+                                            <label class="text-muted small mb-1">
+                                                <i class="bi bi-person-fill text-success"></i> Nombre Completo
+                                            </label>
+                                            <h5 class="mb-0">{{ aprendiz.nombre }} {{ aprendiz.apellido }}</h5>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="info-box">
+                                            <label class="text-muted small mb-1">
+                                                <i class="bi bi-cake2 text-danger"></i> Edad
+                                            </label>
+                                            <h5 class="mb-0">
+                                                {% widthratio "today"|date:"Y" 1 1 %}
+                                                {{ aprendiz.fecha_nacimiento|timesince|truncatewords:1 }}
+                                            </h5>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Contacto Tab -->
+                            <div class="tab-pane fade" id="contacto">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <div class="info-box">
+                                            <label class="text-muted small mb-1">
+                                                <i class="bi bi-envelope-fill text-primary"></i> Correo Electrónico
+                                            </label>
+                                            <h5 class="mb-2">{{ aprendiz.correo_electronico }}</h5>
+                                            <a href="mailto:{{ aprendiz.correo_electronico }}" class="btn btn-sm btn-outline-primary">
+                                                <i class="bi bi-send"></i> Enviar Correo
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="info-box">
+                                            <label class="text-muted small mb-1">
+                                                <i class="bi bi-telephone-fill text-success"></i> Teléfono
+                                            </label>
+                                            <h5 class="mb-2">{{ aprendiz.telefono }}</h5>
+                                            <a href="tel:{{ aprendiz.telefono }}" class="btn btn-sm btn-outline-success">
+                                                <i class="bi bi-telephone"></i> Llamar
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="info-box">
+                                            <label class="text-muted small mb-1">
+                                                <i class="bi bi-geo-alt-fill text-danger"></i> Ciudad de Residencia
+                                            </label>
+                                            <h5 class="mb-0">
+                                                <span class="badge bg-info fs-6 px-4 py-2">
+                                                    <i class="bi bi-pin-map"></i> {{ aprendiz.ciudad }}
+                                                </span>
+                                            </h5>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Académico Tab -->
+                            <div class="tab-pane fade" id="academico">
+                                <div class="info-box">
+                                    <label class="text-muted small mb-2">
+                                        <i class="bi bi-mortarboard-fill text-success"></i> Programa de Formación
+                                    </label>
+                                    <div class="alert alert-success mb-0">
+                                        <h4 class="alert-heading">
+                                            <i class="bi bi-award-fill"></i> {{ aprendiz.programa }}
+                                        </h4>
+                                        <hr>
+                                        <p class="mb-0">
+                                            <strong>Institución:</strong> SENA - Servicio Nacional de Aprendizaje<br>
+                                            <strong>Modalidad:</strong> Formación Profesional Integral<br>
+                                            <strong>Estado:</strong> <span class="badge bg-success">Activo</span>
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-4">
+                                    <h5 class="mb-3">
+                                        <i class="bi bi-graph-up text-primary"></i> Información Adicional
+                                    </h5>
+                                    <div class="row g-3">
+                                        <div class="col-6">
+                                            <div class="stat-mini">
+                                                <div class="stat-mini-icon bg-primary">
+                                                    <i class="bi bi-calendar-check"></i>
+                                                </div>
+                                                <div>
+                                                    <small class="text-muted">Fecha Registro</small>
+                                                    <h6 class="mb-0">{{ aprendiz.fecha_nacimiento|date:"Y" }}</h6>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div class="stat-mini">
+                                                <div class="stat-mini-icon bg-success">
+                                                    <i class="bi bi-check-circle"></i>
+                                                </div>
+                                                <div>
+                                                    <small class="text-muted">Estado</small>
+                                                    <h6 class="mb-0">Activo</h6>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Action Cards -->
+                <div class="row g-3 mt-3">
+                    <div class="col-md-4">
+                        <div class="action-card bg-primary text-white text-center">
+                            <i class="bi bi-printer-fill display-4 mb-3"></i>
+                            <h6>Imprimir Ficha</h6>
+                            <button onclick="window.print()" class="btn btn-light btn-sm mt-2">
+                                <i class="bi bi-printer"></i> Imprimir
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="action-card bg-success text-white text-center">
+                            <i class="bi bi-file-earmark-pdf-fill display-4 mb-3"></i>
+                            <h6>Exportar PDF</h6>
+                            <button class="btn btn-light btn-sm mt-2">
+                                <i class="bi bi-download"></i> Descargar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="action-card bg-warning text-white text-center">
+                            <i class="bi bi-share-fill display-4 mb-3"></i>
+                            <h6>Compartir</h6>
+                            <button class="btn btn-light btn-sm mt-2">
+                                <i class="bi bi-share"></i> Compartir
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
