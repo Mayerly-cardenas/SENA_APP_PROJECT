@@ -1,0 +1,96 @@
+{% extends 'instructores/base.html' %}
+
+{% block title %}{{ instructor.nombre }} {{ instructor.apellido }} - SENA APP{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'aprendices:home' %}">Inicio</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'instructores:lista_instructores' %}">Instructores</a></li>
+                    <li class="breadcrumb-item active">{{ instructor.nombre }} {{ instructor.apellido }}</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <div class="avatar-xl mx-auto mb-3">
+                        {{ instructor.nombre|first }}{{ instructor.apellido|first }}
+                    </div>
+                    <h3 class="mb-1">{{ instructor.nombre }} {{ instructor.apellido }}</h3>
+                    <p class="text-muted">{{ instructor.area_educativa }}</p>
+                    {% if instructor.especialidad %}
+                    <span class="badge bg-info mb-3">{{ instructor.especialidad }}</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="bi bi-info-circle"></i> Información del Instructor</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <strong><i class="bi bi-hash text-success"></i> Documento:</strong>
+                            <p>{{ instructor.documento_identidad }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <strong><i class="bi bi-card-text text-success"></i> Tipo:</strong>
+                            <p>{{ instructor.tipo_documento }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <strong><i class="bi bi-envelope text-success"></i> Correo:</strong>
+                            <p>{{ instructor.correo_electronico }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <strong><i class="bi bi-telephone text-success"></i> Teléfono:</strong>
+                            <p>{{ instructor.telefono }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <strong><i class="bi bi-calendar text-success"></i> Fecha de Nacimiento:</strong>
+                            <p>{{ instructor.fecha_nacimiento|date:"d/m/Y" }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <strong><i class="bi bi-geo-alt text-success"></i> Ciudad:</strong>
+                            <p>{{ instructor.ciudad }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <strong><i class="bi bi-award text-success"></i> Experiencia:</strong>
+                            <p>{{ instructor.anos_experiencia }} años</p>
+                        </div>
+                        <div class="col-12">
+                            <a href="{% url 'instructores:lista_instructores' %}" class="btn btn-outline-success">
+                                <i class="bi bi-arrow-left"></i> Volver a la lista
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.avatar-xl {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #39b54a 0%, #2d8a3c 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 3rem;
+}
+</style>
+{% endblock %}
