@@ -1,0 +1,21 @@
+{% extends "home.html" %} 
+
+{% block title %}
+Detalle del Programa
+{% endblock %}
+
+{% block content %}
+
+<h1>Detalle del programa </h1>
+
+{% if programa %}
+    <h2>{{ programa.nombre }}</h2>
+    <p><strong>Descripcion:</strong>{{ programa.descripcion }}</p>
+    <p><strong>Duración:</strong> {{ programa.duracion }} horas</p>
+    <p><strong>Nivel:</strong> {{ programa.nivel }}</p>
+    
+{% else %}
+    <p>El programa no existe.</p>
+{% endif %}
+
+{% endblock %}

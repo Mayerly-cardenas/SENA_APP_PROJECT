@@ -15,41 +15,47 @@
         </ol>
     </nav>
 
-    <!-- Filtros -->
-    <div class="card shadow-lg border-0 mb-4">
-        <div class="card-body">
-            <h5 class="card-title text-primary">Filtrar Instructores</h5>
-
+    <!-- Search + Filtros -->
+    <section class="py-4 bg-light mb-4">
+        <div class="container">
             <form method="GET">
-                <div class="row g-3">
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Buscar</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                            <input type="text" name="q" id="searchInput" value="{{ q }}" class="form-control" placeholder="Buscar por nombre, apellido, documento o correo...">
+                        </div>
+                    </div>
 
-                    <div class="col-md-4">
+                    <div class="col-md-3">
                         <label class="form-label fw-semibold">Especialidad</label>
-                        <select name="especialidad" class="form-select">
+                        <select name="especialidad" id="filterEspecialidad" class="form-select">
                             <option value="">Todas</option>
-                            {% for instructor in instructores %}
-                                <option value="{{ instructor.especialidad }}">{{ instructor.especialidad }}</option>
+                            {% for esp in especialidades %}
+                                <option value="{{ esp }}" {% if selected_especialidad == esp %}selected{% endif %}>{{ esp }}</option>
                             {% endfor %}
                         </select>
                     </div>
 
-                    <div class="col-md-4">
+                    <div class="col-md-3">
                         <label class="form-label fw-semibold">Ciudad</label>
-                        <select name="ciudad" class="form-select">
+                        <select name="ciudad" id="filterCiudad" class="form-select">
                             <option value="">Todas</option>
-                            {% for instructor in instructores %}
-                                <option value="{{ instructor.ciudad }}">{{ instructor.ciudad }}</option>
+                            {% for c in ciudades %}
+                                <option value="{{ c }}" {% if selected_ciudad == c %}selected{% endif %}>{{ c }}</option>
                             {% endfor %}
                         </select>
                     </div>
-
-                    <div class="col-md-4 d-flex align-items-end">
+                </div>
+                <div class="row mt-3">
+                    <div class="col-md-3">
                         <button type="submit" class="btn btn-primary w-100">Aplicar Filtros</button>
                     </div>
                 </div>
             </form>
         </div>
-    </div>
+    </section>
 
     <!-- Tabla -->
     <div class="table-responsive">
@@ -96,14 +102,7 @@
                     </td>
 
                     <td>
-                        <a href="{% url 'instructores:detalle_instructor' instructor.id %}" 
-                           class="btn btn-warning btn-sm">Ver</a>
-
-                        <a href="#"
-                           class="btn btn-danger btn-sm"
-                           onclick="return confirm('¿Deseas eliminar este instructor?')">
-                           Eliminar
-                        </a>
+                        <a href="{% url 'instructores:detalle_instructor' instructor.id %}" class="btn btn-outline-success btn-sm">Ver</a>
                     </td>
                 </tr>
                 {% empty %}
@@ -116,4 +115,36 @@
         </table>
     </div>
 </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Búsqueda en tiempo real en la tabla de instructores
+const searchInput = document.getElementById('searchInput');
+const filterEsp = document.getElementById('filterEspecialidad');
+const filterCiu = document.getElementById('filterCiudad');
+
+function filterRows() {
+    const q = searchInput ? searchInput.value.toLowerCase() : '';
+    const esp = filterEsp ? filterEsp.value.toLowerCase() : '';
+    const ciu = filterCiu ? filterCiu.value.toLowerCase() : '';
+    const rows = document.querySelectorAll('table tbody tr');
+
+    rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        const rowEsp = (row.dataset.especialidad || '').toLowerCase();
+        const rowCiu = (row.dataset.ciudad || '').toLowerCase();
+
+        const matchesQ = q === '' || text.includes(q);
+        const matchesEsp = esp === '' || rowEsp === esp || rowEsp.includes(esp);
+        const matchesCiu = ciu === '' || rowCiu === ciu || rowCiu.includes(ciu);
+
+        row.style.display = (matchesQ && matchesEsp && matchesCiu) ? '' : 'none';
+    });
+}
+
+if (searchInput) searchInput.addEventListener('keyup', filterRows);
+if (filterEsp) filterEsp.addEventListener('change', filterRows);
+if (filterCiu) filterCiu.addEventListener('change', filterRows);
+</script>
 {% endblock %}

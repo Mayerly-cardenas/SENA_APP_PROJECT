@@ -1,0 +1,135 @@
+{% extends 'aprendices/base.html' %}
+{% load static %}
+
+{% block title %}Lista de Programas - SENA APP{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'aprendices:home' %}">Inicio</a></li>
+                        <li class="breadcrumb-item active">Lista de Programas</li>
+                    </ol>
+                </nav>
+                <h1 class="display-4 fw-bold mb-3">
+                    <i class="bi bi-journal-bookmark text-success"></i>
+                    Lista de Programas
+                </h1>
+                <p class="lead text-muted mb-0">
+                    Total de programas: <strong class="text-success">{{ total }}</strong>
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                <a href="{% url 'programas:crear_programa' %}" class="btn btn-success btn-lg shadow">
+                    <i class="bi bi-plus-circle"></i> Nuevo Programa
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Search and Filter -->
+<section class="py-4 bg-light">
+    <div class="container">
+        <div class="row g-3">
+            <div class="col-md-8">
+                <div class="input-group input-group-lg">
+                    <span class="input-group-text bg-white">
+                        <i class="bi bi-search"></i>
+                    </span>
+                    <input type="text" id="searchInput" class="form-control" placeholder="Buscar por nombre o descripción...">
+                </div>
+            </div>
+            <div class="col-md-4">
+                <select class="form-select form-select-lg" id="filterDuracion">
+                    <option value="">Todas las duraciones (meses)</option>
+                    {% for programa in programas %}
+                        <option value="{{ programa.duracion_meses }}">{{ programa.duracion_meses }} meses</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Programas List -->
+<section class="py-5">
+    <div class="container">
+        {% if programas %}
+        <div class="row g-4" id="programasList">
+            {% for programa in programas %}
+            <div class="col-12 col-md-6 col-lg-4 programa-item" data-duracion="{{ programa.duracion_meses }}">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body">
+                        <h5 class="card-title mb-1">{{ programa.nombre }}</h5>
+                        <p class="text-muted small mb-2">{{ programa.descripcion|truncatewords:20 }}</p>
+                        <div class="mt-3">
+                            <span class="badge bg-success w-100 py-2">Duración: {{ programa.duracion_meses }} meses ({{ programa.duracion_horas }} h)</span>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent border-top">
+                        <a href="{% url 'programas:detalle_programa' programa.pk %}" class="btn btn-outline-success w-100">
+                            <i class="bi bi-eye"></i> Ver Detalle
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div id="noResults" class="text-center py-5" style="display: none;">
+            <i class="bi bi-search text-muted" style="font-size: 4rem;"></i>
+            <h4 class="text-muted mt-3">No se encontraron resultados</h4>
+            <p class="text-muted">Intenta con otros términos de búsqueda</p>
+        </div>
+
+        {% else %}
+        <div class="text-center py-5">
+            <i class="bi bi-inbox text-muted" style="font-size: 5rem;"></i>
+            <h3 class="text-muted mt-4">No hay programas disponibles</h3>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Búsqueda en tiempo real y filtro por duración
+document.getElementById('searchInput').addEventListener('keyup', function() {
+    const searchValue = this.value.toLowerCase();
+    const items = document.querySelectorAll('.programa-item');
+    let visibleCount = 0;
+
+    items.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        if (text.includes(searchValue)) {
+            item.style.display = '';
+            visibleCount++;
+        } else {
+            item.style.display = 'none';
+        }
+    });
+
+    document.getElementById('noResults').style.display = visibleCount === 0 ? 'block' : 'none';
+});
+
+document.getElementById('filterDuracion').addEventListener('change', function() {
+    const dur = this.value.toLowerCase();
+    const items = document.querySelectorAll('.programa-item');
+
+    items.forEach(item => {
+        if (dur === '' || item.dataset.duracion.toLowerCase().includes(dur)) {
+            item.style.display = '';
+        } else {
+            item.style.display = 'none';
+        }
+    });
+});
+</script>
+{% endblock %}

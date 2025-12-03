@@ -1,0 +1,23 @@
+{% extends 'aprendices/base.html' %}
+
+{% block title %}Confirmar eliminación - {{ programa.nombre }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h4>Eliminar Programa</h4>
+                    <p>¿Estás seguro que deseas eliminar el programa <strong>{{ programa.nombre }}</strong> ({{ programa.codigo }})? Esta acción no se puede deshacer.</p>
+                    <form method="post">
+                        {% csrf_token %}
+                        <a href="{% url 'programas:detalle_programa' programa.pk %}" class="btn btn-outline-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-danger ms-2">Eliminar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

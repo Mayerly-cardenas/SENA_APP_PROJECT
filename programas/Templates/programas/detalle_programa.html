@@ -1,0 +1,86 @@
+{% extends 'aprendices/base.html' %}
+
+{% block title %}{{ programa.nombre }} - Programa{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'aprendices:home' %}">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'programas:lista_programas' %}">Programas</a></li>
+            <li class="breadcrumb-item active">{{ programa.nombre }}</li>
+        </ol>
+    </nav>
+
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-9 col-xl-8">
+            <div class="card program-card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-flex justify-content-end mb-3">
+                        <span class="badge bg-success">{{ programa.get_estado_display }}</span>
+                    </div>
+
+                    <div class="text-center mb-4 pt-1">
+                        <h2 class="fw-bold mb-1">{{ programa.nombre }}</h2>
+                        <p class="text-muted mb-0"><small class="fw-semibold">Código:</small> <span class="ms-2 text-dark">{{ programa.codigo }}</span></p>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-sm-6">
+                            <p class="mb-1"><span class="fw-semibold">Nivel de Formación:</span> <span class="text-muted ms-2">{{ programa.get_nivel_formacion_display }}</span></p>
+                            <p class="mb-1"><span class="fw-semibold">Modalidad:</span> <span class="text-muted ms-2">{{ programa.get_modalidad_display }}</span></p>
+                            <p class="mb-1"><span class="fw-semibold">Centro de Formación:</span> <span class="text-muted ms-2">{{ programa.centro_formacion }}</span></p>
+                            <p class="mb-1"><span class="fw-semibold">Regional:</span> <span class="text-muted ms-2">{{ programa.regional }}</span></p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="mb-1"><span class="fw-semibold">Duración:</span> <span class="text-muted ms-2">{{ programa.duracion_meses }} meses ({{ programa.duracion_horas }} h)</span></p>
+                            <p class="mb-1"><span class="fw-semibold">Fecha de creación:</span> <span class="text-muted ms-2">{{ programa.fecha_creacion|date:"d/m/Y H:i" }}</span></p>
+                            <p class="mb-1"><span class="fw-semibold">Última actualización:</span> <span class="text-muted ms-2">{{ programa.fecha_registro|date:"d/m/Y H:i" }}</span></p>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="program-section">
+                        <h5 class="fw-semibold">Descripción</h5>
+                        <p class="text-muted">{{ programa.descripcion|linebreaks }}</p>
+                    </div>
+
+                    <div class="program-section">
+                        <h5 class="fw-semibold mt-4">Competencias adquiridas</h5>
+                        <p class="text-muted">{{ programa.competencias|linebreaks }}</p>
+                    </div>
+
+                    <div class="program-section">
+                        <h5 class="fw-semibold mt-4">Perfil de egreso</h5>
+                        <p class="text-muted">{{ programa.perfil_egreso|linebreaks }}</p>
+                    </div>
+
+                    <div class="program-section">
+                        <h5 class="fw-semibold mt-4">Requisitos de ingreso</h5>
+                        <p class="text-muted">{{ programa.requisitos_ingreso|linebreaks }}</p>
+                    </div>
+
+                    <div class="mt-4 d-flex gap-2">
+                        <a href="{% url 'programas:lista_programas' %}" class="btn btn-outline-success">
+                            <i class="bi bi-arrow-left"></i> Volver a la lista
+                        </a>
+                        <a href="{% url 'programas:editar_programa' programa.pk %}" class="btn btn-success ms-auto">
+                            <i class="bi bi-pencil"></i> Editar
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .program-card { border-radius: 12px; }
+    .program-card .fw-semibold { font-weight: 600; }
+    .program-section h5 { margin-bottom: .5rem; }
+    @media (min-width: 768px) {
+        .program-card { padding: 1px; }
+    }
+</style>
+{% endblock %}
