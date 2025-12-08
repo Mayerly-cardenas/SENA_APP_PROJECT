@@ -1,6 +1,7 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from .models import Programa
 from .forms import ProgramaForm
+from django.contrib import messages
 
 
 def lista_programas(request):
@@ -25,6 +26,7 @@ def crear_programa(request):
         form = ProgramaForm(request.POST)
         if form.is_valid():
             nuevo = form.save()
+            messages.success(request, 'Programa creado correctamente.')
             return redirect('programas:detalle_programa', pk=nuevo.pk)
     else:
         form = ProgramaForm()
@@ -37,6 +39,7 @@ def editar_programa(request, pk):
         form = ProgramaForm(request.POST, instance=programa)
         if form.is_valid():
             form.save()
+            messages.success(request, 'Programa actualizado correctamente.')
             return redirect('programas:detalle_programa', pk=programa.pk)
     else:
         form = ProgramaForm(instance=programa)
@@ -47,5 +50,6 @@ def eliminar_programa(request, pk):
     programa = get_object_or_404(Programa, pk=pk)
     if request.method == 'POST':
         programa.delete()
+        messages.success(request, 'Programa eliminado correctamente.')
         return redirect('programas:lista_programas')
     return render(request, 'programas/confirm_delete.html', {'programa': programa})

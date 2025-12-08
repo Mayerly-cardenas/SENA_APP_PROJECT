@@ -1,0 +1,70 @@
+{% extends 'aprendices/base.html' %}
+{% load static %}
+
+{% block title %}Detalle Curso - {{ curso.nombre }}{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <h3 class="fw-bold">{{ curso.codigo }} - {{ curso.nombre }}</h3>
+                            <span class="badge bg-info text-dark">{{ curso.get_estado_display }}</span>
+                        </div>
+
+                        <p class="text-muted">Programa: <strong>{{ curso.programa }}</strong></p>
+                        <p>Fechas: <strong>{{ curso.fecha_inicio }}</strong> — <strong>{{ curso.fecha_fin }}</strong></p>
+                        <p>Horario: <strong>{{ curso.horario }}</strong> • Aula: <strong>{{ curso.aula }}</strong></p>
+
+                        <hr>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>Cupos máximos:</strong> {{ curso.cupos_maximos }}</p>
+                                <p><strong>Cupos disponibles:</strong> {{ curso.cupos_disponibles }}</p>
+                                <p><strong>% Ocupación:</strong> {{ curso.porcentaje_ocupacion|floatformat:1 }}%</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Instructor Coordinador:</strong> {{ curso.instructor_coordinador }}</p>
+                                <p><strong>Instructores:</strong>
+                                    {% if instructores.exists %}
+                                        <ul class="mb-0">
+                                            {% for ins in instructores %}
+                                                <li>{{ ins }}</li>
+                                            {% endfor %}
+                                        </ul>
+                                    {% else %}
+                                        <span class="text-muted">Sin instructores asignados</span>
+                                    {% endif %}
+                                </p>
+                                <p><strong>Aprendices inscritos:</strong> {{ aprendices_count }}</p>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <div>
+                            <h5>Observaciones</h5>
+                            <p class="text-muted">{% if curso.observaciones %}{{ curso.observaciones }}{% else %}<em>No hay observaciones.</em>{% endif %}</p>
+                        </div>
+
+                        <div class="mt-4 d-flex gap-2">
+                            <a href="{% url 'cursos:lista_cursos' %}" class="btn btn-outline-secondary">Volver a Cursos</a>
+                            <a href="{% url 'cursos:editar_curso' curso.pk %}" class="btn btn-outline-success">Editar Curso</a>
+                            <form action="{% url 'cursos:eliminar_curso' curso.pk %}" method="post" class="d-inline">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-outline-danger" onclick="return confirm('¿Eliminar este curso?');">Eliminar Curso</button>
+                            </form>
+                            <a href="/admin/" class="btn btn-outline-primary">Administrar</a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

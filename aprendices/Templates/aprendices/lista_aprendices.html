@@ -23,7 +23,7 @@
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
-                <a href="/admin/aprendices/aprendiz/add/" class="btn btn-success btn-lg shadow">
+                <a href="{% url 'aprendices:crear_aprendiz' %}" class="btn btn-success btn-lg shadow">
                     <i class="bi bi-plus-circle"></i> Nuevo Aprendiz
                 </a>
             </div>
@@ -102,10 +102,15 @@
                             </span>
                         </div>
                     </div>
-                    <div class="card-footer bg-transparent border-top">
-                        <a href="{% url 'aprendices:detalle_aprendiz' aprendiz.id %}" 
-                           class="btn btn-outline-success w-100">
+                    <div class="card-footer bg-transparent border-top d-flex gap-2">
+                        <a href="{% url 'aprendices:detalle_aprendiz' aprendiz.id %}" class="btn btn-outline-success w-100">
                             <i class="bi bi-eye"></i> Ver Detalles
+                        </a>
+                        <a href="{% url 'aprendices:editar_aprendiz' aprendiz.id %}" class="btn btn-outline-primary">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <a href="{% url 'aprendices:eliminar_aprendiz' aprendiz.id %}" class="btn btn-outline-danger">
+                            <i class="bi bi-trash"></i>
                         </a>
                     </div>
                 </div>
@@ -176,9 +181,14 @@
                             </td>
                             <td><span class="badge bg-success">{{ aprendiz.programa|truncatewords:3 }}</span></td>
                             <td>
-                                <a href="{% url 'aprendices:detalle_aprendiz' aprendiz.id %}" 
-                                   class="btn btn-sm btn-outline-primary">
+                                <a href="{% url 'aprendices:detalle_aprendiz' aprendiz.id %}" class="btn btn-sm btn-outline-primary">
                                     <i class="bi bi-eye"></i>
+                                </a>
+                                <a href="{% url 'aprendices:editar_aprendiz' aprendiz.id %}" class="btn btn-sm btn-outline-secondary ms-1">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a href="{% url 'aprendices:eliminar_aprendiz' aprendiz.id %}" class="btn btn-sm btn-outline-danger ms-1">
+                                    <i class="bi bi-trash"></i>
                                 </a>
                             </td>
                         </tr>

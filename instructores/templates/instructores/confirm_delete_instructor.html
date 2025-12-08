@@ -1,0 +1,25 @@
+{% extends 'aprendices/base.html' %}
+
+{% block title %}Eliminar Instructor - {{ instructor }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h4 class="mb-3">¿Eliminar instructor?</h4>
+                    <p class="text-muted">{{ instructor.nombre }} {{ instructor.apellido }} — {{ instructor.documento_identidad }}</p>
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="d-flex justify-content-center gap-2 mt-4">
+                            <button type="submit" class="btn btn-danger">Eliminar</button>
+                            <a href="{% url 'instructores:detalle_instructor' instructor.pk %}" class="btn btn-outline-secondary">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

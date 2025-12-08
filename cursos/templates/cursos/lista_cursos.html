@@ -1,0 +1,51 @@
+{% extends 'aprendices/base.html' %}
+{% load static %}
+
+{% block title %}Cursos - SENA APP{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold">Cursos <span class="badge bg-info text-dark ms-2">{{ total_cursos }}</span></h2>
+            <div class="d-flex gap-2">
+                <a href="{% url 'cursos:crear_curso' %}" class="btn btn-primary">Crear Curso</a>
+                <a href="/admin/" class="btn btn-outline-secondary">Panel</a>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            {% if cursos.exists %}
+                {% for curso in cursos %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm mb-3">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ curso.codigo }} - {{ curso.nombre }}</h5>
+                            <p class="card-text text-muted mb-2">Programa: {{ curso.programa.nombre }}</p>
+                            <p class="card-text small">Inicio: {{ curso.fecha_inicio }} • Fin: {{ curso.fecha_fin }}</p>
+                            <p class="mt-3"><span class="badge bg-secondary">Cupos: {{ curso.cupos_maximos }}</span>
+                            <span class="badge bg-success ms-2">Disponibles: {{ curso.cupos_disponibles }}</span></p>
+                        </div>
+                        <div class="card-footer bg-white border-0 d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center">
+                                <a href="{% url 'cursos:detalle_curso' curso.pk %}" class="btn btn-sm btn-outline-primary" aria-label="Ver {{ curso.nombre }}">Ver</a>
+                                <a href="{% url 'cursos:editar_curso' curso.pk %}" class="btn btn-sm btn-outline-success ms-2" aria-label="Editar {{ curso.nombre }}">Editar</a>
+                                <form action="{% url 'cursos:eliminar_curso' curso.pk %}" method="post" class="d-inline ms-2">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('¿Eliminar este curso?');">Eliminar</button>
+                                </form>
+                            </div>
+                            <small class="text-muted">{{ curso.fecha_inicio }}</small>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="col-12">
+                    <div class="alert alert-info">No hay cursos registrados aún.</div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

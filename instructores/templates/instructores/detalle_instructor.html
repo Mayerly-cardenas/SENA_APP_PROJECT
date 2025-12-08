@@ -71,6 +71,12 @@
                             <a href="{% url 'instructores:lista_instructores' %}" class="btn btn-outline-success">
                                 <i class="bi bi-arrow-left"></i> Volver a la lista
                             </a>
+                            <a href="{% url 'instructores:editar_instructor' instructor.pk %}" class="btn btn-success ms-2">
+                                <i class="bi bi-pencil"></i> Editar
+                            </a>
+                            <a href="{% url 'instructores:eliminar_instructor' instructor.pk %}" class="btn btn-outline-danger ms-2">
+                                <i class="bi bi-trash"></i> Eliminar
+                            </a>
                         </div>
                     </div>
                 </div>

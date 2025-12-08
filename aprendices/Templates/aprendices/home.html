@@ -15,12 +15,18 @@
                 <p class="lead text-white mb-4 animate__animated animate__fadeInLeft animate__delay-1s">
                     Sistema de Gestión de Aprendices - Administra la información de forma profesional y eficiente
                 </p>
-                <div class="d-flex flex-wrap gap-3 animate__animated animate__fadeInUp animate__delay-2s">
+                <div class="d-flex flex-column flex-sm-row gap-3 animate__animated animate__fadeInUp animate__delay-2s mt-4">
                     <a href="{% url 'aprendices:lista_aprendices' %}" class="btn btn-success btn-lg shadow">
-                        <i class="bi bi-list-ul"></i> Ver Lista de Aprendices
+                        <i class="bi bi-people-fill"></i> Aprendices
                     </a>
-                    <a href="/admin/" class="btn btn-outline-light btn-lg shadow">
-                        <i class="bi bi-gear-fill"></i> Panel Administrativo
+                    <a href="{% url 'programas:lista_programas' %}" class="btn btn-success btn-lg shadow">
+                        <i class="bi bi-journal-bookmark"></i> Programas
+                    </a>
+                    <a href="{% url 'instructores:lista_instructores' %}" class="btn btn-success btn-lg shadow">
+                        <i class="bi bi-person-badge-fill"></i> Instructores
+                    </a>
+                    <a href="{% url 'cursos:lista_cursos' %}" class="btn btn-success btn-lg shadow">
+                        <i class="bi bi-journal-medical"></i> Cursos
                     </a>
                 </div>
             </div>
@@ -63,49 +69,7 @@
     </div>
 </section>
 
-<!-- Stats Section -->
-<section class="stats-section py-5">
-    <div class="container">
-        <div class="row g-4">
-            <div class="col-6 col-md-3">
-                <div class="stat-card text-center">
-                    <div class="stat-icon bg-primary">
-                        <i class="bi bi-people-fill"></i>
-                    </div>
-                    <h3 class="stat-number">{{ total }}</h3>
-                    <p class="stat-label">Aprendices</p>
-                </div>
-            </div>
-            <div class="col-6 col-md-3">
-                <div class="stat-card text-center">
-                    <div class="stat-icon bg-success">
-                        <i class="bi bi-book-fill"></i>
-                    </div>
-                    <h3 class="stat-number">15+</h3>
-                    <p class="stat-label">Programas</p>
-                </div>
-            </div>
-            <div class="col-6 col-md-3">
-                <div class="stat-card text-center">
-                    <div class="stat-icon bg-warning">
-                        <i class="bi bi-geo-alt-fill"></i>
-                    </div>
-                    <h3 class="stat-number">32</h3>
-                    <p class="stat-label">Departamentos</p>
-                </div>
-            </div>
-            <div class="col-6 col-md-3">
-                <div class="stat-card text-center">
-                    <div class="stat-icon bg-danger">
-                        <i class="bi bi-award-fill"></i>
-                    </div>
-                    <h3 class="stat-number">100%</h3>
-                    <p class="stat-label">Calidad</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+<!-- Tarjeta de Cursos eliminada por solicitud del usuario -->
 
 <!-- Features Section -->
 <section class="features-section py-5">

@@ -1,5 +1,7 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, get_object_or_404, redirect
 from .models import Instructor
+from .forms import InstructorForm
+from django.contrib import messages
 
 
 def lista_instructores(request):
@@ -45,3 +47,37 @@ def detalle_instructor(request, pk):
         'instructor': instructor
     }
     return render(request, 'instructores/detalle_instructor.html', context)
+
+
+def crear_instructor(request):
+    if request.method == 'POST':
+        form = InstructorForm(request.POST)
+        if form.is_valid():
+            nuevo = form.save()
+            messages.success(request, 'Instructor creado correctamente.')
+            return redirect('instructores:detalle_instructor', pk=nuevo.pk)
+    else:
+        form = InstructorForm()
+    return render(request, 'instructores/form_instructor.html', {'form': form, 'accion': 'Crear Instructor'})
+
+
+def editar_instructor(request, pk):
+    instructor = get_object_or_404(Instructor, pk=pk)
+    if request.method == 'POST':
+        form = InstructorForm(request.POST, instance=instructor)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Instructor actualizado correctamente.')
+            return redirect('instructores:detalle_instructor', pk=instructor.pk)
+    else:
+        form = InstructorForm(instance=instructor)
+    return render(request, 'instructores/form_instructor.html', {'form': form, 'accion': 'Editar Instructor'})
+
+
+def eliminar_instructor(request, pk):
+    instructor = get_object_or_404(Instructor, pk=pk)
+    if request.method == 'POST':
+        instructor.delete()
+        messages.success(request, 'Instructor eliminado correctamente.')
+        return redirect('instructores:lista_instructores')
+    return render(request, 'instructores/confirm_delete_instructor.html', {'instructor': instructor})

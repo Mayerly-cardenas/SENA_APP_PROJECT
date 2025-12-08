@@ -23,4 +23,5 @@ urlpatterns = [
     path('', include('aprendices.urls')),
     path('instructores/', include(('instructores.urls', 'instructores'), namespace='instructores')),
     path('programas/', include(('programas.urls', 'programas'), namespace='programas')),
+    path('cursos/', include(('cursos.urls', 'cursos'), namespace='cursos')),
 ]
